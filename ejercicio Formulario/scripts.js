@@ -89,17 +89,24 @@ function validarFechaNacimiento() {
 
     fecha.addEventListener('input', () => {
 
-        let hoy = new Date();
+        const hoy = new Date();
+        const nac = fecha.valueAsDate;
 
+        hoy.setFullYear(hoy.getFullYear - 18);
+
+        if(nac === null){
+            mensajeError('Fecha de nacimiento no puede estar vacia', 'errFecha');
+        }else if(nac > hoy){
+                mensajeError('', 'errFecha');
+                mensajeError('No puedes acceder, eres menor de edad', 'errFecha');
+        }else{
+            mensajeError('', 'errFecha');
+        }
 
     });
-
-
 }
 
 function validarGenero() {
-
-
 
 }
 
