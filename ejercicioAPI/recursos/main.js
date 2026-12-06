@@ -1,1 +1,2 @@
-'use struct';   
+import { iniciarInterfaz } from './interfaz.js';
+iniciarInterfaz();
