@@ -46,3 +46,35 @@ export async function registrarUsuario(usuario) {
     });
     return await procesarRespuesta(respuesta);
 }
+
+export async function login(user, pass){
+    let response = await fetch(URL_BASE + '/auth/login', {
+        method: 'POST',
+        headers: {'Content-Type' : 'application/json'},
+        body: JSON.stringify({
+            username: user,
+            password: pass
+        })
+    });
+    if(!response.ok){
+        throw new Error(`Error al iniciar la sesión: ${response.status}`);
+    }
+
+    const data = await response.json();
+    sessionStorage.setItem("token",data.access_token);
+    sessionStorage.setItem("tipoUsuario",data.tipo);
+    sessionStorage.setItem("nombreUsuario",data.nombre);
+    return data;
+}
+
+export async function perfil(token){
+    const response = await fetch(URL_BASE + '/auth/me', {
+        headers: {Authorization: `Bearer ${token}`}
+    });
+
+    if(!response.ok){
+        throw new Error(`Error al consultar el usuario ${response.status}`);
+    }
+
+    return response.json();
+}

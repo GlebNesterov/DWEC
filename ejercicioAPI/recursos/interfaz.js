@@ -1,11 +1,13 @@
-import { obtenerProductos, obtenerProductosPorId, registrarUsuario } from './negocio.js';
+import { obtenerProductos, obtenerProductosPorId, registrarUsuario, login, perfil} from './negocio.js';
 
 const contenido = document.getElementById('contenido');
 
 export function iniciarInterfaz() {
     document.getElementById('btn-catalogo').addEventListener('click', mostrarCatalogo);
     document.getElementById('btn-registro').addEventListener('click', mostrarRegistro);
+    document.getElementById('btn-login').addEventListener('click', iniciarSesion);
     document.getElementById('btn-limpiar').addEventListener('click', limpiarInformacion);
+    document.getElementById('btn-perfil').addEventListener('click', misDatos);
     mostrarCatalogo();
 }
 
@@ -113,6 +115,7 @@ function mostrarRegistro() {
             <label for="email">Correo electrónico</label><input id="email" name="email" type="email" required>
             <label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel">
             <label for="direccion">Dirección</label><input id="direccion" name="direccion">
+
             <button type="submit">Registrarse</button>
             <button type="button" id="volver">Volver al catálogo</button>
         </form>`;
@@ -139,4 +142,69 @@ async function enviarRegistro(evento) {
     } catch (error) {
         mostrarInformacion(error.message);
     }
+}
+
+function iniciarSesion(){
+    limpiarInformacion();
+    contenido.innerHTML = `
+    <h2>Inicio de sesión</h2>
+    <form id="form-login">
+        <label for="username">Nombre de usuario</label>
+        <input id="username" name="username" required>
+        <label for="password">Contraseña</label>
+        <input id="password" name="password" type="password" required>
+
+        <button type="submit">Login</button>
+        <button type="button" id="volver">Volver al catálogo</button>
+    </form>`;
+    const varia = document.getElementById('form-login').addEventListener('submit', logearse);
+    document.getElementById('volver').addEventListener('click', mostrarCatalogo);
+}
+
+async function logearse(e) {
+    e.preventDefault();
+    limpiarInformacion();
+
+    const formulario = document.getElementById('form-login');
+
+    const user = formulario.username.value;
+    const pass = formulario.password.value;
+
+    try {
+        await login(user, pass);
+        mostrarInformacion('Sesión iniciada');
+        const ulan = document.getElementById('usuario-anonimo');
+        const ulau = document.getElementById('usuario-autenticado');
+        ulan.hidden = true;
+        ulau.hidden = false;
+        await mostrarCatalogo();
+    } catch (error) {
+        mostrarInformacion(error.message);
+    }
+}
+
+ async function misDatos(){
+    let token = sessionStorage.getItem('token');
+
+    let datos = await perfil(token);
+
+    limpiarInformacion();
+    contenido.innerHTML = `
+    <form id="form-login">
+        <label for="username">Nombre de usuario</label>
+        <input id="username" name="username" value="${datos.username}" required>
+
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="nombre" value="${datos.nombre}" required>
+
+        <label for="email">Correo electrónico</label>
+        <input id="email" name="email" type="email"  value="${datos.email}" required>
+
+        <label for="telefono">Teléfono</label>
+        <input id="telefono" name="telefono" value="${datos.telefono}" type="tel">
+
+        <label for="direccion">Dirección</label>
+        <input id="direccion" name="direccion" value="${datos.direccion}">
+    </form>`;
+    
 }
