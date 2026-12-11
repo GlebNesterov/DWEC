@@ -1,4 +1,4 @@
-import { obtenerProductos, obtenerProductosPorId, registrarUsuario, login, perfil} from './negocio.js';
+import { obtenerProductos, obtenerProductosPorId, registrarUsuario, login, perfil, obtenerToken, misPedidos} from './negocio.js';
 
 const contenido = document.getElementById('contenido');
 
@@ -8,6 +8,9 @@ export function iniciarInterfaz() {
     document.getElementById('btn-login').addEventListener('click', iniciarSesion);
     document.getElementById('btn-limpiar').addEventListener('click', limpiarInformacion);
     document.getElementById('btn-perfil').addEventListener('click', misDatos);
+    document.getElementById('btn-logout').addEventListener('click', salir);
+    document.getElementById('btn-mis-pedidos').addEventListener('click', misProductos);
+    actualizarCabecera();
     mostrarCatalogo();
 }
 
@@ -17,6 +20,24 @@ function mostrarInformacion(mensaje) {
 
 function limpiarInformacion() {
     mostrarInformacion('');
+}
+
+function actualizarCabecera(){
+        const ulan = document.getElementById('usuario-anonimo');
+        const ulau = document.getElementById('usuario-autenticado');
+        const menuCli = document.getElementById('menu-cliente');
+
+        const sesion = obtenerToken() != null;
+
+        if(sesion){
+            ulan.hidden = true;
+            ulau.hidden = false;
+            menuCli.hidden = false;
+        }else{
+            ulan.hidden = false;
+            ulau.hidden = true;
+            menuCli.hidden = true;
+        }
 }
 
 async function mostrarCatalogo() {
@@ -173,24 +194,42 @@ async function logearse(e) {
     try {
         await login(user, pass);
         mostrarInformacion('Sesión iniciada');
-        const ulan = document.getElementById('usuario-anonimo');
-        const ulau = document.getElementById('usuario-autenticado');
-        ulan.hidden = true;
-        ulau.hidden = false;
+        actualizarCabecera();
         await mostrarCatalogo();
     } catch (error) {
         mostrarInformacion(error.message);
     }
 }
 
- async function misDatos(){
-    let token = sessionStorage.getItem('token');
+async function misProductos(){
+    const datos = misPedidos();
+    limpiarInformacion();
+
+    const tabla = document.getElementById('tabla-catalogo');
+    tabla.innerHTML = `<div class="fila"><div>ID</div><div>fecha</div>
+        <div>estado</div><div>total</div></div>`;
+
+    let filas = datos.map(d => `
+        <div class="fila">
+            <div>${d.pedidoId}<\div> 
+            <div>${d.fecha}<\div> 
+            <div>${d.estado}<\div> 
+            <div>${d.total}<\div> 
+        <\div>    
+    `);
+    tabla.innerHTML +=filas;
+    
+
+}
+
+async function misDatos(){
+    let token = obtenerToken();
 
     let datos = await perfil(token);
 
     limpiarInformacion();
     contenido.innerHTML = `
-    <form id="form-login">
+    <form id="form-datos">
         <label for="username">Nombre de usuario</label>
         <input id="username" name="username" value="${datos.username}" required>
 
@@ -205,6 +244,29 @@ async function logearse(e) {
 
         <label for="direccion">Dirección</label>
         <input id="direccion" name="direccion" value="${datos.direccion}">
+
+        <button id="actualizar">Guardar</button>
+        <button type="button" id="volver">Volver al catálogo</button>
     </form>`;
-    
+    document.getElementById('actualizar').addEventListener('click', guardar);
+    document.getElementById('volver').addEventListener('click', mostrarCatalogo);
+}
+
+async function guardar(){
+
+}
+
+async function salir(e){
+    e.preventDefault();
+    limpiarInformacion();
+
+    try{
+        sessionStorage.removeItem('token');
+        sessionStorage.removeItem('nombreUsuario');
+        sessionStorage.removeItem('tipoUsuario');
+        actualizarCabecera();
+        await mostrarCatalogo();
+    }catch(error){
+        mostrarInformacion(error.message);
+    }
 }

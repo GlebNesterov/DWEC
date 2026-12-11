@@ -34,7 +34,7 @@ export async function obtenerProductos(categoria = '') {
 }
 
 export async function obtenerProductosPorId(id) {
-    const respuesta = await fetch(URL_BASE + '/productos/' + id);
+    const respuesta = await fetch(URL_BASE + `/productos/${id}`);
     return await procesarRespuesta(respuesta);
 }
 
@@ -45,6 +45,20 @@ export async function registrarUsuario(usuario) {
         body: JSON.stringify(usuario)
     });
     return await procesarRespuesta(respuesta);
+}
+
+export async function misPedidos(){
+    let url = URL_BASE + '/pedidos';
+    const token = obtenerToken();
+
+    const response = fetch(url, {
+        headers: {Authorization :`Bearer ${token}`}
+    });
+    if(!response.ok){
+        throw new Error(`Error: ${response.status}`);
+    }
+
+    return await response.json();
 }
 
 export async function login(user, pass){
@@ -67,8 +81,9 @@ export async function login(user, pass){
     return data;
 }
 
-export async function perfil(token){
-    const response = await fetch(URL_BASE + '/auth/me', {
+export async function perfil(){
+    const token = obtenerToken();
+    const response = await fetch(URL_BASE + '/usuarios/me', {
         headers: {Authorization: `Bearer ${token}`}
     });
 
@@ -77,4 +92,8 @@ export async function perfil(token){
     }
 
     return response.json();
+}
+
+export function obtenerToken(){
+    return sessionStorage.getItem('token');
 }
