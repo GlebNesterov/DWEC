@@ -1,4 +1,4 @@
-import { obtenerProductos, obtenerProductosPorId, registrarUsuario, login, perfil, obtenerToken, misPedidos} from './negocio.js';
+import { obtenerProductos, obtenerProductosPorId, registrarUsuario, login, perfil, obtenerToken, misPedidos, actualizarUsuario} from './negocio.js';
 
 const contenido = document.getElementById('contenido');
 
@@ -67,24 +67,47 @@ async function mostrarCatalogo() {
 }
 
 function cargarTabla(productos) {
+
     const tabla = document.getElementById('tabla-catalogo');
-    tabla.innerHTML = `<div class="fila"><div>ID</div><div>Nombre</div>
-        <div>Precio</div><div>Stock</div><div>Categoría</div><div>Acciones</div></div>`;
+
+    tabla.innerHTML = `
+        <div class="fila">
+            <div>ID</div>
+            <div>Nombre</div>
+            <div>Precio</div>
+            <div>Stock</div>
+            <div>Categoría</div>
+            <div>Acciones</div>
+        </div>
+    `;
+
     for (const producto of productos) {
+
         const fila = document.createElement('div');
         fila.className = 'fila';
+
         // Una celda por cada dato del producto.
-        for (const dato of [producto.id, producto.nombre, producto.precio, producto.stock, producto.categoria]) {
+        for (const dato of [
+            producto.productoId,
+            producto.nombre,
+            producto.precio,
+            producto.stock,
+            producto.categoria
+        ]) {
             const celda = document.createElement('div');
             celda.textContent = dato;
             fila.appendChild(celda);
         }
+
         const acciones = document.createElement('div');
         const boton = document.createElement('button');
+
         boton.textContent = 'Ver producto';
+
         boton.addEventListener('click', function () {
-            mostrarDetalleProducto(producto.id);
+            mostrarDetalleProducto(producto.productoId);
         });
+
         acciones.appendChild(boton);
         fila.appendChild(acciones);
         tabla.appendChild(fila);
@@ -105,6 +128,9 @@ async function filtrarProductos() {
 async function mostrarDetalleProducto(id) {
     limpiarInformacion();
     try {
+        console.log("ID recibido:", id);
+        console.log("Tipo de dato:", typeof id);
+
         const producto = await obtenerProductosPorId(id);
         contenido.innerHTML = '<h2>Detalles del producto</h2><form id="form-producto"></form><button id="volver">Volver al catálogo</button>';
         const formulario = document.getElementById('form-producto');
@@ -202,24 +228,29 @@ async function logearse(e) {
 }
 
 async function misProductos(){
-    const datos = misPedidos();
     limpiarInformacion();
 
-    const tabla = document.getElementById('tabla-catalogo');
-    tabla.innerHTML = `<div class="fila"><div>ID</div><div>fecha</div>
-        <div>estado</div><div>total</div></div>`;
+    try{
 
-    let filas = datos.map(d => `
-        <div class="fila">
-            <div>${d.pedidoId}<\div> 
-            <div>${d.fecha}<\div> 
-            <div>${d.estado}<\div> 
-            <div>${d.total}<\div> 
-        <\div>    
-    `);
-    tabla.innerHTML +=filas;
-    
+        const datos = await misPedidos();
 
+        const tabla = document.getElementById('tabla-catalogo');
+        tabla.innerHTML = `<div class="fila"><div>ID</div><div>fecha</div>
+            <div>estado</div><div>total</div></div>`;
+
+        let filas = datos.map(d => `
+            <div class="fila">
+                <div>${d.pedidoId}</div> 
+                <div>${d.fecha}</div> 
+                <div>${d.estado}</div> 
+                <div>${d.total}</div> 
+            </div>    
+        `).join('');
+        tabla.innerHTML +=filas;
+        console.log(datos);
+    }catch(error){
+        mostrarInformacion(error.message);
+    }
 }
 
 async function misDatos(){
@@ -248,12 +279,29 @@ async function misDatos(){
         <button id="actualizar">Guardar</button>
         <button type="button" id="volver">Volver al catálogo</button>
     </form>`;
-    document.getElementById('actualizar').addEventListener('click', guardar);
+    document.getElementById('form-datos').addEventListener('submit', guardarUsuario);
     document.getElementById('volver').addEventListener('click', mostrarCatalogo);
 }
 
-async function guardar(){
+async function guardarUsuario(evento) {
+    evento.preventDefault();
+    console.log("He pulsado guardar");
+    limpiarInformacion();
 
+    const datos = {
+        username: document.getElementById('username').value,
+        nombre: document.getElementById('nombre').value,
+        email: document.getElementById('email').value,
+        telefono: document.getElementById('telefono').value,
+        direccion: document.getElementById('direccion').value
+    };
+
+    try {
+        await actualizarUsuario(datos);
+        mostrarInformacion('Datos guardados correctamente');
+    } catch (error) {
+        mostrarInformacion(error.message);
+    }
 }
 
 async function salir(e){

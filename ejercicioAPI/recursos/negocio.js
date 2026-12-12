@@ -51,13 +51,12 @@ export async function misPedidos(){
     let url = URL_BASE + '/pedidos';
     const token = obtenerToken();
 
-    const response = fetch(url, {
+    const response = await fetch(url, {
         headers: {Authorization :`Bearer ${token}`}
     });
     if(!response.ok){
         throw new Error(`Error: ${response.status}`);
     }
-
     return await response.json();
 }
 
@@ -79,6 +78,21 @@ export async function login(user, pass){
     sessionStorage.setItem("tipoUsuario",data.tipo);
     sessionStorage.setItem("nombreUsuario",data.nombre);
     return data;
+}
+
+export async function actualizarUsuario(datos) {
+    let url = URL_BASE + '/usuarios/me';
+    const token = obtenerToken();
+
+    const respuesta = await fetch(url, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(datos)
+    });
+    return await procesarRespuesta(respuesta);
 }
 
 export async function perfil(){
