@@ -95,6 +95,7 @@ export async function actualizarUsuario(datos) {
     return await procesarRespuesta(respuesta);
 }
 
+
 export async function perfil(){
     const token = obtenerToken();
     const response = await fetch(URL_BASE + '/usuarios/me', {
@@ -110,4 +111,145 @@ export async function perfil(){
 
 export function obtenerToken(){
     return sessionStorage.getItem('token');
+}
+
+export function esAdmin() {
+    return sessionStorage.getItem('tipoUsuario') === 'administrador';
+}
+
+export async function obtenerProductosAdmin() {
+    const token = obtenerToken();
+
+    const respuesta = await fetch(URL_BASE + '/admin/productos', {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+
+    return await procesarRespuesta(respuesta);
+}
+
+export async function crearProducto(producto) {
+    const token = obtenerToken();
+    const respuesta = await fetch(URL_BASE + '/admin/productos', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(producto)
+    });
+
+    return await procesarRespuesta(respuesta);
+}
+
+export async function editarProducto(id, producto) {
+    const token = obtenerToken();
+
+    const respuesta = await fetch(URL_BASE + `/admin/productos/${id}`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify(producto)
+    });
+
+    return await procesarRespuesta(respuesta);
+}
+
+export async function eliminarProducto(id) {
+    const token = obtenerToken();
+
+    const respuesta = await fetch(URL_BASE + `/admin/productos/${id}`, {
+        method: 'DELETE',
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+
+    return await procesarRespuesta(respuesta);
+}
+
+export async function obtenerPedidosAdmin() {
+    const token = obtenerToken();
+
+    const respuesta = await fetch(URL_BASE + '/admin/pedidos', {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+
+    return await procesarRespuesta(respuesta);
+}
+
+export async function obtenerPedidoPorId(id) {
+    const token = obtenerToken();
+
+    const respuesta = await fetch(URL_BASE + `/admin/pedidos/${id}`, {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+
+    return await procesarRespuesta(respuesta);
+}
+
+export async function cambiarEstadoPedido(id, estado) {
+    const token = obtenerToken();
+
+    const respuesta = await fetch(URL_BASE + `/admin/pedidos/${id}/estado`, {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ estado: estado })
+    });
+
+    return await procesarRespuesta(respuesta);
+}
+
+export async function obtenerUsuariosAdmin() {
+    const token = obtenerToken();
+
+    const respuesta = await fetch(URL_BASE + '/admin/usuarios', {
+        headers: {
+            Authorization: `Bearer ${token}`
+        }
+    });
+
+    return await procesarRespuesta(respuesta);
+}
+
+export async function cambiarEstadoUsuario(id, estado) {
+    const token = obtenerToken();
+
+    const respuesta = await fetch(
+        URL_BASE + '/admin/usuarios/' + id + '/estado', {
+            method: 'PUT',
+            headers: {
+                Authorization: `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ estado: estado })
+        }
+    );
+
+    return await procesarRespuesta(respuesta);
+}
+
+export async function eliminarUsuario(id) {
+    const token = obtenerToken();
+
+    const respuesta = await fetch(
+        URL_BASE + '/admin/usuarios/' + id, {
+            method: 'DELETE',
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        }
+    );
+
+    return await procesarRespuesta(respuesta);
 }
