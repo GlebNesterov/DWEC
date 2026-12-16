@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda online</title>
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="main.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Tienda online</h1>
+
+        <nav>
+            <ul id="menu-publico">
+                <li>
+                    <button id="btn-catalogo">Catálogo</button>
+                </li>
+            </ul>
+
+            <ul id="menu-cliente" hidden>
+                <li>
+                    <button id="btn-mis-pedidos">Mis pedidos</button>
+                </li>
+            </ul>
+
+            <ul id="menu-admin" hidden>
+                <li>
+                    <button id="btn-admin-productos">
+                        Administrar productos
+                    </button>
+                </li>
+            </ul>
+
+            <ul id="usuario-anonimo">
+                <li>
+                    <button id="btn-login">Iniciar sesión</button>
+                </li>
+            </ul>
+
+            <ul id="usuario-autenticado" hidden>
+                <li>
+                    <span id="datos-usuario"></span>
+                </li>
+                <li>
+                    <button id="btn-logout">Cerrar sesión</button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="informacion">
+        <span id="texto-informacion" role="status"></span>
+        <button id="btn-limpiar">Limpiar</button>
+    </section>
+
+    <main id="contenido">
+
+    </main>
+
+    <footer>
+        <p>Gestión básica de una tienda online</p>
+    </footer>
+
+</body>
+</html>

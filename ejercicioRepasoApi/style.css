@@ -1,0 +1,255 @@
+
+/* Estilos generales */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f6f8;
+    color: #333;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Cabecera */
+
+header {
+    background-color: #263547;
+    color: white;
+    padding: 20px 5%;
+}
+
+header h1 {
+    margin: 0 0 20px;
+}
+
+/* Menús */
+
+nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 10px;
+}
+
+#usuario-anonimo,
+#usuario-autenticado {
+    margin-left: auto;
+}
+
+/* Botones */
+
+button {
+    padding: 10px 15px;
+    border: 1px solid #aaa;
+    border-radius: 5px;
+    background-color: white;
+    color: #333;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background-color: #e2e8f0;
+}
+
+button[type="submit"],
+#btn-crear-producto {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+}
+
+button[type="submit"]:hover,
+#btn-crear-producto:hover {
+    background-color: #1d4ed8;
+}
+
+.eliminar,
+#confirmar {
+    background-color: #dc2626;
+    color: white;
+    border: none;
+}
+
+.eliminar:hover,
+#confirmar:hover {
+    background-color: #b91c1c;
+}
+
+/* Sección de información */
+
+#informacion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    width: 90%;
+    min-height: 60px;
+    margin: 20px auto;
+    padding: 12px;
+    background-color: #e8eef5;
+    border: 1px solid #b8c5d3;
+    border-radius: 5px;
+}
+
+#texto-informacion {
+    font-weight: bold;
+}
+
+/* Contenido principal */
+
+#contenido {
+    width: 90%;
+    min-height: 400px;
+    margin: 20px auto;
+    padding: 25px;
+    background-color: white;
+    border-radius: 6px;
+}
+
+h2 {
+    margin-top: 0;
+    color: #263547;
+}
+
+/* Tablas mediante Flexbox */
+
+.tabla {
+    width: 100%;
+    margin-top: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    overflow-x: auto;
+}
+
+.fila {
+    display: flex;
+    align-items: center;
+    min-width: 650px;
+    border-bottom: 1px solid #ddd;
+}
+
+.fila > div {
+    flex: 1;
+    padding: 12px;
+    overflow-wrap: anywhere;
+}
+
+.fila > div:last-child {
+    flex: 1.5;
+}
+
+.fila:first-child {
+    background-color: #263547;
+    color: white;
+    font-weight: bold;
+}
+
+.fila:nth-child(even) {
+    background-color: #f1f5f9;
+}
+
+.fila:last-child {
+    border-bottom: none;
+}
+
+.fila button {
+    margin: 3px;
+}
+
+/* Formularios */
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 500px;
+    margin-top: 20px;
+}
+
+label {
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font-size: 15px;
+    background-color: white;
+}
+
+form input,
+form select,
+form textarea {
+    width: 100%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #93c5fd;
+}
+
+input[readonly] {
+    background-color: #eee;
+}
+
+form button {
+    margin-top: 5px;
+}
+
+/* Selector de categorías */
+
+#categorias {
+    min-width: 180px;
+    margin-left: 10px;
+}
+
+/* Pie de página */
+
+footer {
+    padding: 15px;
+    text-align: center;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Adaptación a móviles */
+
+@media (max-width: 600px) {
+    #contenido {
+        width: 95%;
+        padding: 15px;
+    }
+
+    #informacion {
+        width: 95%;
+    }
+
+    #usuario-anonimo,
+    #usuario-autenticado {
+        margin-left: 0;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+    }
+}
