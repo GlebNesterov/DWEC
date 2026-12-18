@@ -434,12 +434,12 @@ async function adminProductos() {
             `;
         }
 
-        document.getElementById('btn-crear-producto')
-            .addEventListener('click', mostrarCrearProducto);
+        document.getElementById('btn-crear-producto').addEventListener('click', mostrarCrearProducto);
 
         document.querySelectorAll('.editar').forEach(boton => {
             boton.addEventListener('click', () => {
                 mostrarEditarProducto(boton.dataset.id);
+                console.log(boton.dataset.id);
             });
         });
 
@@ -609,7 +609,7 @@ async function adminPedidos() {
                     <div>${pedido.total} €</div>
                     <div>
                         <button class="detalle-pedido" data-id="${pedido.pedidoId}">
-                            Ver detalle
+                            Ver
                         </button>
 
                         <button class="estado-pedido" data-id="${pedido.pedidoId}">

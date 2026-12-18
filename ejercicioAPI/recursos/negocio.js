@@ -8,6 +8,7 @@ async function procesarRespuesta(respuesta) {
         if (respuesta.status === 204) return null;
         throw new Error('Respuesta no válida. HTTP: ' + respuesta.status);
     }
+
     if (!respuesta.ok) {
         let mensaje = 'Error HTTP: ' + respuesta.status;
         if (Array.isArray(datos.detail)) {
@@ -21,6 +22,7 @@ async function procesarRespuesta(respuesta) {
         }
         throw new Error(mensaje);
     }
+    
     return datos;
 }
 
